@@ -6,15 +6,22 @@ buildscript {
     }
 
     dependencies {
-        classpath 'com.android.tools.build:gradle:8.9.0'
+        classpath 'com.android.tools.build:gradle:8.13.2'
+
+        // Security updates for AGP's transitive build-time dependencies.
+        // Keep Bouncy Castle provider, PKIX and ASN.1 utilities on the same release.
+        classpath 'com.google.guava:guava:33.8.0-jre'
+        classpath 'org.bouncycastle:bcprov-jdk18on:1.87'
+        classpath 'org.bouncycastle:bcpkix-jdk18on:1.87'
+        classpath 'org.bouncycastle:bcutil-jdk18on:1.87'
 
     }
 }
 
 // Применяем плагины
 plugins {
-    id 'com.android.application' version '8.9.0' apply false // Плагин для Android-приложения
-    id 'com.android.library' version '8.9.0' apply false // Плагин для Android-библиотеки
+    id 'com.android.application' version '8.13.2' apply false // Плагин для Android-приложения
+    id 'com.android.library' version '8.13.2' apply false // Плагин для Android-библиотеки
     id 'maven-publish' // Плагин для публикации в Maven
 }
 
